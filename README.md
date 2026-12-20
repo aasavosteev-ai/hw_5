@@ -30,7 +30,7 @@ content-length: 275
 curl -sS -i -X POST http://127.0.0.1:8000/mcp \
   -H 'Content-Type: application/json' \
   -H 'Accept: application/json, text/event-stream' \
-  -H 'MCP-Protocol-Version: 2025-06-18' \
+  -H 'MCP-Protocol-Version: 2025-11-25' \
   --data '{
     "jsonrpc": "2.0",
     "method": "notifications/initialized"
@@ -46,7 +46,7 @@ content-length: 0
 curl -sS -X POST http://127.0.0.1:8000/mcp \
   -H 'Content-Type: application/json' \
   -H 'Accept: application/json, text/event-stream' \
-  -H 'MCP-Protocol-Version: 2025-06-18' \
+  -H 'MCP-Protocol-Version: 2025-11-25' \
   --data '{
     "jsonrpc": "2.0",
     "id": 2,
@@ -59,7 +59,7 @@ curl -sS -X POST http://127.0.0.1:8000/mcp \
 curl -sS -X POST http://127.0.0.1:8000/mcp \
   -H 'Content-Type: application/json' \
   -H 'Accept: application/json, text/event-stream' \
-  -H 'MCP-Protocol-Version: 2025-06-18' \
+  -H 'MCP-Protocol-Version: 2025-11-25' \
   --data '{
     "jsonrpc": "2.0",
     "id": 3,
@@ -98,7 +98,37 @@ OK
 
 - Мои вызовы для `orbit` и `ORBIT` и оба результата:
 
+Для orbit:
+curl -sS -X POST http://127.0.0.1:8000/mcp \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json, text/event-stream' \
+  -H 'MCP-Protocol-Version: 2025-11-25' \
+  --data '{
+    "jsonrpc": "2.0",
+    "id": 4,
+    "method": "tools/call",
+    "params": {
+      "name": "lookup_club_room",
+      "arguments": {"club_id": "orbit"}
+    }
+  }'
+{"jsonrpc":"2.0","id":4,"result":{"content":[{"text":"Б-204","type":"text"}],"isError":false,"structuredContent":{"result":"Б-204"}}}
 
+Для ORBIT:
+curl -sS -X POST http://127.0.0.1:8000/mcp \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json, text/event-stream' \
+  -H 'MCP-Protocol-Version: 2025-11-25' \
+  --data '{
+    "jsonrpc": "2.0",
+    "id": 5,
+    "method": "tools/call",
+    "params": {
+      "name": "lookup_club_room",
+      "arguments": {"club_id": "ORBIT"}
+    }
+  }'
+{"jsonrpc":"2.0","id":5,"result":{"content":[{"text":"Клуб не найден","type":"text"}],"isError":false,"structuredContent":{"result":"Клуб не найден"}}}
 
 ## 8. Контейнер на ВМ
 
