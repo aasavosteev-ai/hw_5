@@ -72,7 +72,7 @@ curl -sS -X POST http://127.0.0.1:8000/mcp \
 
 {"jsonrpc":"2.0","id":3,"result":{"content":[{"text":"pong","type":"text"}],"isError":false,"structuredContent":{"result":"pong"}}}
 
-- На что я посмотрел в `inputSchema`, чтобы выбрать аргументы:
+- На что я посмотрел в `inputSchema`, чтобы выбрать аргументы:\
 В inputSchema properties пусто, значит у инструмента нет аргументов, поэтому в arguments я передал тоже пустой объект.
 
 
