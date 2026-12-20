@@ -18,9 +18,8 @@ curl -sS -i -X POST http://127.0.0.1:8000/mcp \
       "clientInfo": {"name": "curl-client", "version": "1.0"}
     }
   }'
-
 HTTP/1.1 200 OK
-date: Sun, 20 Dec 2026 18:10:12 GMT
+date: Sun, 20 Dec 2026 18:40:23 GMT
 server: uvicorn
 content-type: application/json
 content-length: 275
@@ -38,7 +37,7 @@ curl -sS -i -X POST http://127.0.0.1:8000/mcp \
   }'
 
 HTTP/1.1 202 Accepted
-date: Sun, 20 Dec 2026 18:11:15 GMT
+date: Sun, 20 Dec 2026 18:45:46 GMT
 server: uvicorn
 content-type: application/json
 content-length: 0
@@ -54,7 +53,7 @@ curl -sS -X POST http://127.0.0.1:8000/mcp \
     "method": "tools/list"
   }'
 
-{"jsonrpc": "2.0","id": 2,"result": {"tools": [{"name": "ping","description": "Health check","inputSchema": {"type": "object","properties": {},"required": []}}]}}
+{"jsonrpc":"2.0","id":2,"result":{"tools":[{"description":"Проверить связь с сервером","inputSchema":{"properties":{},"type":"object","title":"pingArguments"},"name":"ping","outputSchema":{"properties":{"result":{"title":"Result","type":"string"}},"required":["result"],"type":"object","title":"pingOutput"}}]}}
 
 - `tools/call`: моя команда и ответ
 curl -sS -X POST http://127.0.0.1:8000/mcp \
@@ -71,18 +70,41 @@ curl -sS -X POST http://127.0.0.1:8000/mcp \
     }
   }'
 
+{"jsonrpc":"2.0","id":3,"result":{"content":[{"text":"pong","type":"text"}],"isError":false,"structuredContent":{"result":"pong"}}}
+
 - На что я посмотрел в `inputSchema`, чтобы выбрать аргументы:
+В inputSchema properties пусто, значит у инструмента нет аргументов, поэтому в arguments я передал тоже пустой объект.
+
 
 ## 6. Поиск аудитории на localhost
 
 - Вывод тестов:
+
+test_all_clubs (test_lookup.LookupTests.test_all_clubs) ... ok
+test_lookup_is_case_sensitive (test_lookup.LookupTests.test_lookup_is_case_sensitive) ... ok
+test_unknown_club (test_lookup.LookupTests.test_unknown_club) ... ok
+test_ping (test_ping.PingTests.test_ping) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK
+
 - Список инструментов после регистрации поиска:
+
+Сделаем tools/list как в 4. Результат:
+{"jsonrpc":"2.0","id":2,"result":{"tools":[{"description":"Проверить связь с сервером","inputSchema":{"properties":{},"type":"object","title":"pingArguments"},"name":"ping","outputSchema":{"properties":{"result":{"title":"Result","type":"string"}},"required":["result"],"type":"object","title":"pingOutput"}},{"description":"Найти аудиторию клуба по точному идентификатору","inputSchema":{"properties":{"club_id":{"title":"Club Id","type":"string"}},"required":["club_id"],"type":"object","title":"lookup_club_roomArguments"},"name":"lookup_club_room","outputSchema":{"properties":{"result":{"title":"Result","type":"string"}},"required":["result"],"type":"object","title":"lookup_club_roomOutput"}}]}}
+То есть инструменты: ping (проверяет связь с сервером) и lookup_club_room (находит аудиторию клуба по точному идентификатору)
+
 - Мои вызовы для `orbit` и `ORBIT` и оба результата:
+
+
 
 ## 8. Контейнер на ВМ
 
 - Мои команды сборки и запуска:
 - Вывод одного сеанса на ВМ: `docker ps`, список инструментов и вызов поиска с результатом:
+
 
 ## 10. Вопрос ассистенту
 
