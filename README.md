@@ -4,7 +4,7 @@
 
 ## 4. Готовый инструмент на localhost
 
-- `initialize`: моя команда и ответ
+- `initialize`: моя команда и ответ\
 curl -sS -i -X POST http://127.0.0.1:8000/mcp \
   -H 'Content-Type: application/json' \
   -H 'Accept: application/json, text/event-stream' \
@@ -18,15 +18,15 @@ curl -sS -i -X POST http://127.0.0.1:8000/mcp \
       "clientInfo": {"name": "curl-client", "version": "1.0"}
     }
   }'
-HTTP/1.1 200 OK
-date: Sun, 20 Dec 2026 18:40:23 GMT
-server: uvicorn
-content-type: application/json
-content-length: 275
+HTTP/1.1 200 OK\
+date: Sun, 20 Dec 2026 18:40:23 GMT\
+server: uvicorn\
+content-type: application/json\
+content-length: 275\
 
 {"jsonrpc":"2.0","id":1,"result":{"capabilities":{"prompts":{"listChanged":false},"resources":{"listChanged":false,"subscribe":false},"tools":{"listChanged":false}},"protocolVersion":"2025-11-25","serverInfo":{"name":"Клубное расписание","version":"0.1.0"}}}
 
-- `notifications/initialized`: моя команда и HTTP-статус
+- `notifications/initialized`: моя команда и HTTP-статус \
 curl -sS -i -X POST http://127.0.0.1:8000/mcp \
   -H 'Content-Type: application/json' \
   -H 'Accept: application/json, text/event-stream' \
@@ -42,7 +42,7 @@ server: uvicorn
 content-type: application/json
 content-length: 0
 
-- `tools/list`: моя команда и ответ
+- `tools/list`: моя команда и ответ \
 curl -sS -X POST http://127.0.0.1:8000/mcp \
   -H 'Content-Type: application/json' \
   -H 'Accept: application/json, text/event-stream' \
@@ -55,7 +55,7 @@ curl -sS -X POST http://127.0.0.1:8000/mcp \
 
 {"jsonrpc":"2.0","id":2,"result":{"tools":[{"description":"Проверить связь с сервером","inputSchema":{"properties":{},"type":"object","title":"pingArguments"},"name":"ping","outputSchema":{"properties":{"result":{"title":"Result","type":"string"}},"required":["result"],"type":"object","title":"pingOutput"}}]}}
 
-- `tools/call`: моя команда и ответ
+- `tools/call`: моя команда и ответ\
 curl -sS -X POST http://127.0.0.1:8000/mcp \
   -H 'Content-Type: application/json' \
   -H 'Accept: application/json, text/event-stream' \
@@ -80,9 +80,9 @@ curl -sS -X POST http://127.0.0.1:8000/mcp \
 
 - Вывод тестов:
 
-test_all_clubs (test_lookup.LookupTests.test_all_clubs) ... ok
-test_lookup_is_case_sensitive (test_lookup.LookupTests.test_lookup_is_case_sensitive) ... ok
-test_unknown_club (test_lookup.LookupTests.test_unknown_club) ... ok
+test_all_clubs (test_lookup.LookupTests.test_all_clubs) ... ok\
+test_lookup_is_case_sensitive (test_lookup.LookupTests.test_lookup_is_case_sensitive) ... ok\
+test_unknown_club (test_lookup.LookupTests.test_unknown_club) ... ok\
 test_ping (test_ping.PingTests.test_ping) ... ok
 
 ----------------------------------------------------------------------
@@ -92,13 +92,13 @@ OK
 
 - Список инструментов после регистрации поиска:
 
-Сделаем tools/list как в 4. Результат:
-{"jsonrpc":"2.0","id":2,"result":{"tools":[{"description":"Проверить связь с сервером","inputSchema":{"properties":{},"type":"object","title":"pingArguments"},"name":"ping","outputSchema":{"properties":{"result":{"title":"Result","type":"string"}},"required":["result"],"type":"object","title":"pingOutput"}},{"description":"Найти аудиторию клуба по точному идентификатору","inputSchema":{"properties":{"club_id":{"title":"Club Id","type":"string"}},"required":["club_id"],"type":"object","title":"lookup_club_roomArguments"},"name":"lookup_club_room","outputSchema":{"properties":{"result":{"title":"Result","type":"string"}},"required":["result"],"type":"object","title":"lookup_club_roomOutput"}}]}}
+Сделаем tools/list как в 4. Результат:\
+{"jsonrpc":"2.0","id":2,"result":{"tools":[{"description":"Проверить связь с сервером","inputSchema":{"properties":{},"type":"object","title":"pingArguments"},"name":"ping","outputSchema":{"properties":{"result":{"title":"Result","type":"string"}},"required":["result"],"type":"object","title":"pingOutput"}},{"description":"Найти аудиторию клуба по точному идентификатору","inputSchema":{"properties":{"club_id":{"title":"Club Id","type":"string"}},"required":["club_id"],"type":"object","title":"lookup_club_roomArguments"},"name":"lookup_club_room","outputSchema":{"properties":{"result":{"title":"Result","type":"string"}},"required":["result"],"type":"object","title":"lookup_club_roomOutput"}}]}}\
 То есть инструменты: ping (проверяет связь с сервером) и lookup_club_room (находит аудиторию клуба по точному идентификатору)
 
 - Мои вызовы для `orbit` и `ORBIT` и оба результата:
 
-Для orbit:
+Для orbit:\
 curl -sS -X POST http://127.0.0.1:8000/mcp \
   -H 'Content-Type: application/json' \
   -H 'Accept: application/json, text/event-stream' \
@@ -114,7 +114,7 @@ curl -sS -X POST http://127.0.0.1:8000/mcp \
   }'
 {"jsonrpc":"2.0","id":4,"result":{"content":[{"text":"Б-204","type":"text"}],"isError":false,"structuredContent":{"result":"Б-204"}}}
 
-Для ORBIT:
+Для ORBIT:\
 curl -sS -X POST http://127.0.0.1:8000/mcp \
   -H 'Content-Type: application/json' \
   -H 'Accept: application/json, text/event-stream' \
